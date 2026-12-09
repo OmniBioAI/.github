@@ -56,20 +56,21 @@ Live architecture, service health, and platform metrics:
 
 # 🖥️ Hardware & Reference Infrastructure
 
-OmniBioAI is developed and operated on a dedicated, self-hosted computing environment combining local AI acceleration, centralized storage, and a developer workstation.
+OmniBioAI is developed and operated on a dedicated, self-hosted computing environment combining local AI acceleration, centralized storage, a development workstation, and a secondary Linux-based Slurm/TES execution node.
 
-This infrastructure supports software engineering, scientific computing, local AI workloads, biomedical knowledge retrieval, model experimentation, and platform operations.
+This infrastructure supports software engineering, scientific computing, local AI workloads, biomedical knowledge retrieval, model experimentation, workflow execution, and platform operations across heterogeneous compute resources.
 
 ## Compute Infrastructure
 
 | Hardware | Configuration | Primary Responsibilities |
 |---|---|---|
 | **NVIDIA DGX Spark** | GB10 Grace Blackwell · 128 GB unified memory · 4 TB NVMe SSD | Local LLM inference, embeddings, biomedical RAG, latency-sensitive vector search, AI agents, and scientific AI workloads |
-| **MacBook Pro** | Apple M4 Pro · 36 GB unified memory · 1 TB SSD | Platform development, Git, IDE, software engineering, documentation, administration, and remote infrastructure management |
+| **MacBook Pro** | Apple M4 Pro · 36 GB unified memory · 1 TB SSD | Primary development workstation for platform development, Git, IDE, software engineering, documentation, administration, and infrastructure management |
+| **Linux laptop (secondary Slurm/TES node)** | Linux · 8-core CPU · 36 GB RAM · 1 TB SSD | Secondary compute node for TES-dispatched scientific workloads through Slurm, including scientific pipelines and reproducible task execution |
 
 ## Centralized Storage Infrastructure
 
-**UGREEN NASync DXP4800 Plus – 40 GB RAM (8 GB onboard + 32 GB expansion) · 4-bay NAS + 2× M.2 NVMe**
+**UGREEN NASync DXP4800 Plus – 16 GB RAM · 4-bay NAS + 2× M.2 NVMe**
 
 | Storage | Capacity | Designated Role |
 |---|---:|---|
@@ -87,7 +88,8 @@ This infrastructure supports software engineering, scientific computing, local A
 | **Total NAS capacity** | **136 TB** |
 | DGX Spark internal storage | 4 TB |
 | MacBook Pro internal storage | 1 TB |
-| **Total nominal infrastructure storage** | **141 TB** |
+| Linux laptop internal storage | 1 TB |
+| **Total nominal infrastructure storage** | **142 TB** |
 
 ### Storage Architecture & Data Lifecycle
 
@@ -108,11 +110,12 @@ This design separates active computational workloads from tenant storage, backup
 
 ### Infrastructure Responsibilities
 
-- **Local AI computing:** Hardware-accelerated inference, embeddings, retrieval, and scientific AI experimentation.
-- **Scientific data management:** Centralized NAS infrastructure with NVMe-backed reference data and indexes, tenant-isolated data storage, dedicated backup, and long-term archival storage.
-- **Software engineering:** Dedicated development and administration workstation.
-- **Reproducible execution:** Support for containerized and workflow-driven computational environments.
-- **Hybrid computing:** Integration with external HPC clusters and cloud infrastructure when additional resources are required.
+- **Local AI computing:** NVIDIA DGX Spark provides hardware-accelerated inference, embeddings, biomedical retrieval, AI agents, and scientific AI experimentation.
+- **Software engineering and administration:** MacBook Pro serves as the primary development workstation.
+- **Secondary scientific execution:** A separate Linux laptop acts as a Slurm worker node for TES-dispatched scientific workloads and pipelines.
+- **Scientific data management:** UGREEN NAS provides centralized NVMe-backed reference data and indexes, tenant-isolated working data, dedicated backup, and long-term archival storage.
+- **Reproducible execution:** Containerized and workflow-driven computational environments are orchestrated through TES across local resources and Slurm/HPC infrastructure.
+- **Hybrid computing:** The platform can integrate with institutional HPC clusters, Kubernetes, and cloud infrastructure when additional resources are required.
 
 > This is the reference development infrastructure for OmniBioAI, not a mandatory hardware configuration. The platform is designed to support heterogeneous computing environments, including institutional HPC systems, cloud infrastructure, and local workstations.
 
