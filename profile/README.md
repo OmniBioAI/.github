@@ -41,7 +41,7 @@ Built for computational scientists, bioinformatics engineers, AI engineers, and 
 | Bioinformatics & AI/ML plugins | **250+** |
 | Connetors/ Integrators | **200+**|
 | Workflow bundles | **350+** |
-| Execution / HPC / cloud tools | **3,000+** |
+| Execution / HPC / cloud tools | **2,000+** |
 | Container artifacts | **1,500+** |
 | PubMed corpus | **45M+ (29M+ unique abstracts)** |
 | Biomedical vector index | **45M+ vectors** |
