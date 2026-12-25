@@ -43,8 +43,8 @@ Built for computational scientists, bioinformatics engineers, AI engineers, and 
 | Workflow bundles | **350+** |
 | Execution / HPC / cloud tools | **2,000+** |
 | Container artifacts | **1,500+** |
-| PubMed corpus | **45M+ (29M+ unique abstracts)** |
-| Biomedical vector index | **45M+ vectors** |
+| PubMed corpus | **47.2M (29.2 M unique abstracts)** |
+| Biomedical vector index | **47.2 M vectors** |
 
 > Public counts distinguish verified or usable platform resources from registry entries where appropriate.
 
