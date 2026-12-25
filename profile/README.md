@@ -35,7 +35,7 @@ Built for computational scientists, bioinformatics engineers, AI engineers, and 
 | Platform | Scale |
 |---|---:|
 | Source repositories | **40+** |
-| Codebase | **3.2M code, comments, blank — cloc)** |
+| Codebase | **3.2M (code, comments, blank — cloc)** |
 | Automated tests | **65,000+** |
 | Microservices / platform services | **28+** |
 | Bioinformatics & AI/ML plugins | **250+** |
