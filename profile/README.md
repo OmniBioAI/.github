@@ -39,7 +39,7 @@ Built for computational scientists, bioinformatics engineers, AI engineers, and 
 | Automated tests | **65,000+** |
 | Microservices / platform services | **28+** |
 | Bioinformatics & AI/ML plugins | **250+** |
-| Connetors/ Integrators | **200+**|
+| Connetors| **200+**|
 | Workflow bundles | **350+** |
 | Execution / HPC / cloud tools | **2,000+** |
 | Container artifacts | **1,500+** |
